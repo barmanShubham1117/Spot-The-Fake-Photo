@@ -25,10 +25,12 @@ change.
 - Implemented the texture analysis module with LBP, GLCM, entropy, local variance, texture uniformity, normalization, feature vector output, registry integration, and visualization helpers.
 - Implemented the spatial analysis module with EDGE_001 through EDGE_010 and BLUR_001 through BLUR_008, deterministic normalized feature vectors, debug visualization maps, registry hooks, and a shared spatial extractor.
 - Added edge and blur tests covering gradients, Canny density, connectivity, Laplacian sharpness, Tenengrad, Brenner, focus metrics, normalization, deterministic output, feature ordering, registry integration, and spatial vector concatenation.
+- Implemented the image forensics module with JPEG, photometric, and reflection feature extractors, deterministic normalized vectors, registry hooks, and visualization helpers.
 
 ## In Progress
 
 - The spatial module is implemented and verified with pytest. Local benchmark on a 256x256 synthetic image measured approximately 9.2 ms for edge extraction, 7.4 ms for blur extraction, and 11.7 ms for the shared spatial extractor.
+- The image forensics module is implemented and verified with pytest.
 
 ## Next Up
 
