@@ -2,6 +2,7 @@ project_name: spot-the-fake-photo
 image_size: 256
 log_level: INFO
 feature_registry:
+  version: "1.0"
   enabled_modules:
     - frequency
     - moire
