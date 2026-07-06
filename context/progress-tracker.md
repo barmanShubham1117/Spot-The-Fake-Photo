@@ -22,10 +22,11 @@ change.
 - Added preprocessing tests and configuration support for target size and normalization defaults.
 - Implemented the frequency analysis module with FFT, power spectrum, periodicity, normalized feature vector output, and registry-compatible API.
 - Implemented the moiré detection module with band-pass response, autocorrelation, wavelet energy, spectral peak analysis, normalization, feature vector output, registry integration, and a public moiré-score API.
+- Implemented the texture analysis module with LBP, GLCM, entropy, local variance, texture uniformity, normalization, feature vector output, registry integration, and visualization helpers.
 
 ## In Progress
 
-- The moiré module is implemented and verified with pytest.
+- The moiré and texture modules are implemented and verified with pytest.
 
 ## Next Up
 
