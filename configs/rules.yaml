@@ -1,0 +1,32 @@
+defaults:
+  feature_value: 0.50
+  feature_confidence: 0.50
+  missing_module_score: 0.50
+  invalid_confidence_penalty: 0.50
+
+module_prefixes:
+  frequency:
+    - FFT
+    - PS
+    - PER
+  moire:
+    - MOIRE
+  texture:
+    - LBP
+    - GLCM
+    - ENT
+    - TEX
+  spatial:
+    - EDGE
+    - BLUR
+  jpeg:
+    - JPEG
+  photometric:
+    - PHOTO
+  reflection:
+    - REFLECT
+
+feature_directions:
+  default: higher_is_screen
+  PHOTO_001: lower_is_screen
+  PHOTO_008: lower_is_screen

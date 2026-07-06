@@ -1,0 +1,10 @@
+evidence_thresholds:
+  strong_real_max: 0.20
+  weak_real_max: 0.40
+  neutral_max: 0.60
+  weak_screen_max: 0.80
+
+decision_threshold: 0.50
+
+top_feature_count: 5
+top_module_count: 4

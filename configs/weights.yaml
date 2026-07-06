@@ -1,0 +1,23 @@
+module_weights:
+  frequency: 0.22
+  moire: 0.20
+  texture: 0.15
+  spatial: 0.18
+  jpeg: 0.10
+  photometric: 0.07
+  reflection: 0.08
+
+feature_prefix_weights:
+  FFT: 1.00
+  PS: 1.00
+  PER: 1.10
+  MOIRE: 1.15
+  LBP: 0.95
+  GLCM: 0.95
+  ENT: 1.00
+  TEX: 1.00
+  EDGE: 1.00
+  BLUR: 1.00
+  JPEG: 1.05
+  PHOTO: 0.90
+  REFLECT: 1.05
