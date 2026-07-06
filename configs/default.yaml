@@ -1,0 +1,13 @@
+project_name: spot-the-fake-photo
+image_size: 256
+log_level: INFO
+feature_registry:
+  enabled_modules:
+    - frequency
+    - moire
+    - texture
+    - edge
+    - blur
+    - jpeg
+    - photometric
+    - reflection
