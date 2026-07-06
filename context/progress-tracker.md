@@ -20,20 +20,21 @@ change.
 - Added pytest-based tests for the foundation layer.
 - Implemented the preprocessing pipeline with validation, loading, orientation handling, resizing, color conversion, normalization, metadata extraction, and deterministic processing.
 - Added preprocessing tests and configuration support for target size and normalization defaults.
+- Implemented the frequency analysis module with FFT, power spectrum, periodicity, normalized feature vector output, and registry-compatible API.
 
 ## In Progress
 
-- Preparing the next phase for the first feature module.
+- Preparing the next phase for the Moiré module.
 
 ## Next Up
 
-- Implement the first feature module.
+- Implement the Moiré module.
 - Optionally scaffold the live demo UI once the core inference path is stable.
 
 ## Open Questions
 
 - Decide on the exact preprocessing defaults and image size policy for model training.
-- Select the first feature module to implement based on the feature specifications.
+- Determine whether the frequency features should be refined further once real training data is available.
 
 ## Architecture Decisions
 
@@ -43,5 +44,5 @@ change.
 
 ## Session Notes
 
-- The preprocessing phase is complete and verified with pytest.
-- The next implementation step should focus on the first feature module.
+- The frequency module is complete and verified with pytest.
+- The next implementation step should focus on the Moiré module.
