@@ -18,26 +18,30 @@ change.
 - Implemented a configuration loader, logging utility, and feature registry skeleton.
 - Added a CLI entry point at predict.py that runs successfully.
 - Added pytest-based tests for the foundation layer.
+- Implemented the preprocessing pipeline with validation, loading, orientation handling, resizing, color conversion, normalization, metadata extraction, and deterministic processing.
+- Added preprocessing tests and configuration support for target size and normalization defaults.
 
 ## In Progress
 
-- Preparing the next phase for preprocessing pipeline implementation.
+- Preparing the next phase for the first feature module.
 
 ## Next Up
 
-- Implement the preprocessing pipeline and then the first feature module.
+- Implement the first feature module.
 - Optionally scaffold the live demo UI once the core inference path is stable.
 
 ## Open Questions
 
 - Decide on the exact preprocessing defaults and image size policy for model training.
+- Select the first feature module to implement based on the feature specifications.
 
 ## Architecture Decisions
 
 - Adopted a lightweight Python package structure with dedicated src/utils, src/features, configs, models, outputs, and logs directories to keep responsibilities separated.
 - Chose a YAML-based configuration loader and a simple registry object so feature modules can be added incrementally without hard-coded wiring.
+- Standardized preprocessing around a single ProcessedImage object that exposes the original image, RGB image, grayscale image, normalized image, and metadata.
 
 ## Session Notes
 
-- The foundation phase is complete and verified with pytest and the predict.py CLI.
-- The next implementation step should focus on preprocessing and the first feature module.
+- The preprocessing phase is complete and verified with pytest.
+- The next implementation step should focus on the first feature module.

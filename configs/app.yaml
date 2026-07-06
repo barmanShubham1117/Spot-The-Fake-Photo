@@ -1,0 +1,14 @@
+target_size:
+  - 256
+  - 256
+interpolation: AREA
+normalization:
+  mode: uint8_to_float32
+  mean_std: false
+denoising:
+  method: none
+supported_extensions:
+  - .png
+  - .jpg
+  - .jpeg
+  - .bmp
