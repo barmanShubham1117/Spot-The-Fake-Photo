@@ -100,6 +100,16 @@ When implementing or changing functionality:
 - Update relevant markdown documentation when behavior or interfaces change.
 - Keep progress notes in [context/progress-tracker.md](context/progress-tracker.md) when meaningful work is completed.
 
+## Git Workflow Expectations
+
+Follow a conventional Git workflow while building this project:
+- Work on feature-specific branches rather than committing directly to the main branch.
+- Use descriptive branch names such as `feature/xxx`, `fix/xxx`, `docs/xxx`, or `chore/xxx`.
+- Keep commits small, focused, and logically grouped.
+- Commit at meaningful milestones, such as after completing a feature module, finishing tests, or updating documentation.
+- Use clear commit messages in the imperative mood, for example: `feat: add frequency feature extractor`, `fix: resolve preprocessing shape bug`, or `docs: update agent instructions`.
+- Avoid mixing unrelated changes in a single commit.
+- Before merging or handing off work, ensure the branch is up to date with the current base branch and that the relevant tests or checks pass.
 ## Preferred Agent Behavior
 
 When contributing to this repository, agents should:

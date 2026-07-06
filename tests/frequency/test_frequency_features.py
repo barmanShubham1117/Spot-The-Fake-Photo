@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 from src.features.registry import FeatureRegistry
+from src.features.frequency import register_frequency_features
 from src.features.frequency.extractor import extract_frequency_features
 from src.features.frequency.fft import compute_fft
 from src.features.frequency.spectrum import compute_power_spectrum
@@ -58,7 +59,35 @@ def test_extract_frequency_features_returns_normalized_vector() -> None:
     assert vector.features[-1].feature_id.startswith("PER")
 
 
+def test_periodic_pattern_yields_higher_frequency_periodicity_than_smooth_image() -> None:
+    smooth_gray = np.full((64, 64), 128, dtype=np.uint8)
+    periodic_gray = np.zeros((64, 64), dtype=np.uint8)
+    periodic_gray[::8, ::8] = 255
+
+    smooth_processed = ProcessedImage(
+        original_image=np.repeat(smooth_gray[:, :, None], 3, axis=2),
+        rgb_image=np.repeat(smooth_gray[:, :, None], 3, axis=2),
+        grayscale_image=smooth_gray,
+        normalized_image=smooth_gray.astype(np.float32) / 255.0,
+        metadata=ImageMetadata(width=64, height=64, channels=3, bit_depth=8, file_size=1000, image_format="png"),
+    )
+    periodic_processed = ProcessedImage(
+        original_image=np.repeat(periodic_gray[:, :, None], 3, axis=2),
+        rgb_image=np.repeat(periodic_gray[:, :, None], 3, axis=2),
+        grayscale_image=periodic_gray,
+        normalized_image=periodic_gray.astype(np.float32) / 255.0,
+        metadata=ImageMetadata(width=64, height=64, channels=3, bit_depth=8, file_size=1000, image_format="png"),
+    )
+
+    smooth_vector = extract_frequency_features(smooth_processed)
+    periodic_vector = extract_frequency_features(periodic_processed)
+
+    assert periodic_vector.features[-1].normalized_value > smooth_vector.features[-1].normalized_value
+
+
 def test_registry_integration() -> None:
     registry = FeatureRegistry()
-    registry.register("frequency", "Frequency-domain analysis", "FFT")
+    register_frequency_features(registry)
+
     assert registry.get_prefix("frequency") == "FFT"
+    assert registry.get_description("frequency") == "Frequency-domain analysis"
