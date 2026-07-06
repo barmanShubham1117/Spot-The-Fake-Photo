@@ -21,14 +21,14 @@ change.
 - Implemented the preprocessing pipeline with validation, loading, orientation handling, resizing, color conversion, normalization, metadata extraction, and deterministic processing.
 - Added preprocessing tests and configuration support for target size and normalization defaults.
 - Implemented the frequency analysis module with FFT, power spectrum, periodicity, normalized feature vector output, and registry-compatible API.
+- Implemented the moiré detection module with band-pass response, autocorrelation, wavelet energy, spectral peak analysis, normalization, feature vector output, registry integration, and a public moiré-score API.
 
 ## In Progress
 
-- Preparing the next phase for the Moiré module.
+- The moiré module is implemented and verified with pytest.
 
 ## Next Up
 
-- Implement the Moiré module.
 - Optionally scaffold the live demo UI once the core inference path is stable.
 
 ## Open Questions
